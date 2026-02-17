@@ -1,0 +1,343 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Aptos", sans-serif;
+  background: #ffffff;
+  color: #111;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2 {
+  margin: 0;
+}
+
+/* ===== Header / Navbar (Desktop first) ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 40px;         /* slightly wider for desktop balance */
+  border-bottom: 2px solid #e5e5e5;
+  background: #fff;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-left img {
+  height: 40px;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Desktop nav: even spacing, inline row */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;                  /* replaces margin-left on links */
+}
+
+/* Remove the old left margin that pushed links off to the right */
+.nav-links a {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Hide hamburger on desktop */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  color: #111;
+  padding: 6px 8px;
+}
+
+/* ===== Hero ===== */
+.hero {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40px;
+  text-align: center;
+}
+
+.main-title {
+  font-family: "Arial Black", Impact, sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: #000000;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.main-title .musicians {
+  text-decoration: underline;
+}
+
+.slogan {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #333333;
+  text-align: center;
+}
+
+/* Center the "Learn more | Buy" line under the title */
+.subtitle {
+  width: 260px;
+  margin-top: 4px;
+  font-size: 12px;
+  font-family: "Aptos", sans-serif;
+  color: #747474;
+  line-height: 1.4;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  align-self: center;
+}
+
+/* ===== Carousel ===== */
+.carousel {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.carousel-inner {
+  background: #d9e7f7;
+  width: 75%;
+  max-width: 800px;
+  height: 260px;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  position: relative;
+}
+
+.arrow {
+  background: none;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  color: #444;
+}
+
+.photos {
+  text-align: center;
+  flex: 1;
+  position: relative;
+}
+
+.photos span {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.photos p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #333;
+}
+
+.photos img {
+  width: 90%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.carousel-img {
+  display: none;
+  width: 90%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  margin: 0 auto 8px auto;
+}
+
+.carousel-img.is-active {
+  display: block;
+}
+
+/* ===== Description / Summary ===== */
+.description {
+  margin: 40px auto;
+  width: 90%;
+  max-width: 1100px;
+  display: flex;
+  gap: 40px;
+}
+
+.description-box {
+  background: #d6f4cc;
+  padding: 20px;
+  width: 60%;
+  border-radius: 8px;
+}
+
+.summary-box {
+  background: #ffffff;
+  border: 1px solid #ccc;
+  padding: 20px;
+  width: 40%;
+  border-radius: 8px;
+}
+
+/* ===== Hotspots ===== */
+.hotspots {
+  width: 50%;
+  margin: 0 auto 60px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hotspot {
+  font-family: "Aptos", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  background: #003c71;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.hotspot:hover {
+  background: #00509e;
+}
+
+/* ===== Theme Toggle ===== */
+.theme-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #003c71;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: "Aptos", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.theme-toggle:hover {
+  background: #00509e;
+}
+
+/* ===== Dark Mode ===== */
+body[data-theme="dark"] {
+  background: #0e0e0e;
+  color: #e5e5e5;
+}
+
+body[data-theme="dark"] .navbar {
+  background: #1a1a1a;
+  border-bottom: 2px solid #2d2d2d;
+}
+
+body[data-theme="dark"] .brand,
+body[data-theme="dark"] .nav-links a {
+  color: #e5e5e5;
+}
+
+body[data-theme="dark"] .main-title {
+  color: #ffffff;
+}
+
+body[data-theme="dark"] .slogan {
+  color: #cfcfcf;
+}
+
+body[data-theme="dark"] .subtitle {
+  color: #bbbbbb;
+}
+
+body[data-theme="dark"] .carousel-inner {
+  background: #1f2a38;
+}
+
+body[data-theme="dark"] .arrow {
+  color: #dddddd;
+}
+
+body[data-theme="dark"] .photos p {
+  color: #cccccc;
+}
+
+body[data-theme="dark"] .description-box {
+  background: #20351f;
+}
+
+body[data-theme="dark"] .summary-box {
+  background: #1a1a1a;
+  border-color: #333;
+}
+
+body[data-theme="dark"] .hotspot {
+  background: #00509e;
+}
+
+body[data-theme="dark"] .hotspot:hover {
+  background: #0071d1;
+}
+
+/* ===== Mobile (Hamburger) ===== */
+@media (max-width: 768px) {
+  .navbar { position: relative; }
+
+  /* Show hamburger only on mobile */
+  .hamburger { display: block; }
+
+  /* Hide desktop nav by default on mobile; dropdown styles */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 64px;
+    right: 16px;
+    background: #ffffff;
+    padding: 12px;
+    width: 200px;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    gap: 10px;
+    z-index: 1000;
+  }
+
+  .nav-links.active { display: flex; }
+
+  .nav-links a {
+    margin: 0;
+    text-align: right;
+    padding: 6px 4px;
+  }
+
+  body[data-theme="dark"] .nav-links {
+    background: #1a1a1a;
+    border-color: #2d2d2d;
+    box-shadow: 0 8px 20px rgba(255,255,255,0.06);
+  }
+}

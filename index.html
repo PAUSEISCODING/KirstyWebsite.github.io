@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MusicianFormation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Aptos:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-left">
+    <img src="logo.png" alt="MusicianFormation Logo" class="logo">
+    <span class="brand">MusicianFormation</span>
+  </div>
+
+  <nav class="nav-links" id="navMenu">
+    <a href="#">Home</a>
+    <a href="#">Components</a>
+    <a href="#">Areas of Study</a>
+    <a href="#">Search</a>
+  </nav>
+
+  <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">☰</button>
+</header>
+
+<button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+
+<section class="hero">
+  <div class="title-block">
+    <h1 class="main-title"><br><span class="musicians">Design for Musicians</span></h1>
+    <p class="slogan">Create Your Pathway Through The<br>Power of Music</p>
+    <p class="subtitle">
+      <a href="#">Learn more</a> &nbsp;|&nbsp; <a href="#">Buy</a>
+    </p>
+  </div>
+</section>
+
+<section class="carousel" aria-label="Image carousel">
+  <div class="carousel-inner">
+    <button class="arrow left" aria-label="Previous image" type="button">&lt;</button>
+    <div class="photos">
+      <img src="image_1.png" alt="Photo 1" class="carousel-img is-active">
+      <img src="image_2.png" alt="Photo 2" class="carousel-img">
+      <img src="image_3.png" alt="Photo 3" class="carousel-img">
+      <p>Tap arrows to scroll</p>
+    </div>
+    <button class="arrow right" aria-label="Next image" type="button">&gt;</button>
+  </div>
+</section>
+
+<section class="description">
+  <div class="description-box">
+    <h2>What MusicianFormation Is</h2>
+    <p>What MusicianFormation is about and why it's recommended
+      for music students.</p>
+  </div>
+  <div class="summary-box">
+    <p>Summary of what MusicianFormation is and what its purpose is.</p>
+  </div>
+</section>
+
+<section class="hotspots">
+  <button class="hotspot">Components</button>
+  <button class="hotspot">Areas of Study</button>
+  <button class="hotspot">Theory</button>
+  <button class="hotspot">Specification / Criteria</button>
+</section>
+
+<script>
+  const toggle = document.getElementById("themeToggle");
+  const body = document.body;
+  toggle.addEventListener("click", () => {
+    const dark = body.getAttribute("data-theme") === "dark";
+    body.setAttribute("data-theme", dark ? "light" : "dark");
+    toggle.textContent = dark ? "🌙 Dark Mode" : "☀️ Light Mode";
+  });
+</script>
+
+<script>
+  (function () {
+    const imgs = Array.from(document.querySelectorAll(".carousel-img"));
+    const prevBtn = document.querySelector(".arrow.left");
+    const nextBtn = document.querySelector(".arrow.right");
+
+    if (!imgs.length || !prevBtn || !nextBtn) return;
+
+    let index = imgs.findIndex(img => img.classList.contains("is-active"));
+    if (index === -1) index = 0;
+
+    function show(i) {
+      imgs[index].classList.remove("is-active");
+      index = (i + imgs.length) % imgs.length;
+      imgs[index].classList.add("is-active");
+    }
+
+    prevBtn.addEventListener("click", () => show(index - 1));
+    nextBtn.addEventListener("click", () => show(index + 1));
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(index - 1);
+      if (e.key === "ArrowRight") show(index + 1);
+    });
+  })();
+</script>
+
+<script>
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const navMenu = document.getElementById('navMenu');
+
+  if (hamburgerBtn && navMenu) {
+    hamburgerBtn.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('active');
+      hamburgerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', (e) => {
+      const inside = navMenu.contains(e.target) || hamburgerBtn.contains(e.target);
+      if (!inside && navMenu.classList.contains('active')) {
+        navMenu.classList.remove('active');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+        navMenu.classList.remove('active');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
