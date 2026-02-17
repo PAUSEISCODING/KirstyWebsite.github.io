@@ -20,7 +20,7 @@ h1, h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 40px;         /* slightly wider for desktop balance */
+  padding: 14px 40px;
   border-bottom: 2px solid #e5e5e5;
   background: #fff;
 }
@@ -44,10 +44,9 @@ h1, h2 {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 30px;                  /* replaces margin-left on links */
+  gap: 30px;
 }
 
-/* Remove the old left margin that pushed links off to the right */
 .nav-links a {
   margin: 0;
   font-size: 16px;
@@ -96,7 +95,6 @@ h1, h2 {
   text-align: center;
 }
 
-/* Center the "Learn more | Buy" line under the title */
 .subtitle {
   width: 260px;
   margin-top: 4px;
@@ -240,6 +238,9 @@ h1, h2 {
   font-family: "Aptos", sans-serif;
   cursor: pointer;
   box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+
+  /* FIX: keeps it above all other elements */
+  z-index: 9999;
 }
 
 .theme-toggle:hover {
@@ -307,10 +308,8 @@ body[data-theme="dark"] .hotspot:hover {
 @media (max-width: 768px) {
   .navbar { position: relative; }
 
-  /* Show hamburger only on mobile */
   .hamburger { display: block; }
 
-  /* Hide desktop nav by default on mobile; dropdown styles */
   .nav-links {
     display: none;
     flex-direction: column;
