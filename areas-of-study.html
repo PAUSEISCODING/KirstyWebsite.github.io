@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Areas of Study</title>
+  <link href="https://fonts.googleapis.com/css2?family=Aptos:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="nav-left">
+    <img src="logo.png" alt="MusicianFormation Logo" class="logo">
+    <span class="brand">MusicianFormation</span>
+  </div>
+
+  <nav class="nav-links" id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="components.html">Components</a>
+    <a href="areas-of-study.html" aria-current="page">Areas of Study</a>
+    <a href="search.html">Search</a>
+  </nav>
+
+  <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">☰</button>
+</header>
+
+<button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+
+<!-- PAGE TITLE -->
+<section class="aos-title-section">
+  <h1 class="main-title">Areas of Study</h1>
+</section>
+
+<!-- 4 AOS BLOCKS -->
+<section class="aos-blocks">
+
+  <div class="aos-box aos1">
+    <p>AOS 1:<br>Instrumental Music 1700 to 1820</p>
+  </div>
+
+  <div class="aos-box aos2">
+    <p>AOS 2:<br>Vocal Music</p>
+  </div>
+
+  <div class="aos-box aos3">
+    <p>AOS 3:<br>Music for Stage and Screen</p>
+  </div>
+
+  <div class="aos-box aos4">
+    <p>AOS 4:<br>Fusions</p>
+  </div>
+
+</section>
+
+<!-- Instructions to user -->
+<p class="aos-click-instruction">Click the above Areas of Study you wish to view and learn about!</p>
+
+<!-- Top instruction box -->
+<div class="aos-instruction-box">
+  <p>Brief instruction for the User, so that they are aware of what to do to access information</p>
+</div>
+
+<!-- PHOTOS BOX -->
+<div class="aos-photo-box">
+  <h3>PHOTOS</h3>
+  <p>
+    Photos that pop up fully when the indicator hovers over the hotspots below; 
+    along with this, there will also be a caption for each Area of Study the indicator 
+    hovers over at the bottom of the image.
+  </p>
+</div>
+
+<!-- Page JS reused from home page -->
+<script>
+  const toggle = document.getElementById("themeToggle");
+  const body = document.body;
+
+  // 1. Load saved theme
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme) {
+    body.setAttribute("data-theme", savedTheme);
+    toggle.textContent = savedTheme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+  }
+
+  // 2. Toggle + save theme
+  toggle.addEventListener("click", () => {
+    const isDark = body.getAttribute("data-theme") === "dark";
+    const newTheme = isDark ? "light" : "dark";
+
+    body.setAttribute("data-theme", newTheme);
+    localStorage.setItem("theme", newTheme);
+
+    toggle.textContent = newTheme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+  });
+</script>
+
+<script>
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const navMenu = document.getElementById('navMenu');
+
+  if (hamburgerBtn && navMenu) {
+    hamburgerBtn.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('active');
+      hamburgerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', (e) => {
+      const inside = navMenu.contains(e.target) || hamburgerBtn.contains(e.target);
+      if (!inside && navMenu.classList.contains('active')) {
+        navMenu.classList.remove('active');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+        navMenu.classList.remove('active');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

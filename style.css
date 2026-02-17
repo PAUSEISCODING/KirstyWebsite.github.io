@@ -198,6 +198,82 @@ h1, h2 {
   border-radius: 8px;
 }
 
+/* ===== AREAS OF STUDY PAGE ===== */
+
+.aos-title-section {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.aos-blocks {
+  width: 90%;
+  max-width: 1200px;
+  margin: 40px auto 10px auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  text-align: center;
+}
+
+/* Actual AOS rectangles */
+.aos-box {
+  padding: 20px;
+  color: white;
+  font-family: "Aptos", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  border-radius: 16px;
+  min-height: 110px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.aos1 { background: #1560B2; border-radius: 16px; }
+.aos2 { background: #E16837; border-radius: 16px; }
+.aos3 { background: #56BB23; border-radius: 16px; }
+.aos4 { background: #D853DB; border-radius: 16px; }
+
+/* Colour labels under boxes */
+.aos-colour-label {
+  font-size: 10px;
+  text-align: center;
+  margin-top: -8px;
+  margin-bottom: 12px;
+  color: #444;
+}
+
+/* Instruction text under AOS bar */
+.aos-click-instruction {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 10px;
+  color: #444;
+}
+
+/* Instruction box above photos */
+.aos-instruction-box {
+  width: 70%;
+  margin: 20px auto;
+  padding: 14px 20px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* Photos larger blue box */
+.aos-photo-box {
+  width: 80%;
+  margin: 20px auto 80px auto;
+  background: #ffffff;
+  border: 1px solid #99bcd1;
+  border-radius: 22px;
+  padding: 30px;
+  text-align: center;
+}
+
 /* ===== Hotspots ===== */
 .hotspots {
   width: 50%;
@@ -339,4 +415,17 @@ body[data-theme="dark"] .hotspot:hover {
     border-color: #2d2d2d;
     box-shadow: 0 8px 20px rgba(255,255,255,0.06);
   }
+}
+
+/* Fix unreadable AOS text in dark mode */
+body[data-theme="dark"] .aos-box p {
+  color: #ffffff !important;
+}
+
+body[data-theme="dark"] .aos-click-instruction,body[data-theme="dark"] .aos-click-instruction p,body[data-theme="dark"] .aos-photo-box p{
+    color: #ffffff !important;
+}
+
+body[data-theme="dark"] .aos-instruction-box,body[data-theme="dark"] .aos-photo-box{
+    background: #1a1a1a;
 }
